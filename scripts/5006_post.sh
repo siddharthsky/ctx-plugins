@@ -109,12 +109,11 @@ run_update() {
   if [ -f "$RUN_BIN" ]; then
     echo "run.bin updated successfully"
     create_launcher
+    create_config
   else
     echo "Update failed: run.bin not found"
     exit 1
   fi
-
-  create_config
 
   echo "Update complete"
   sleep 2
@@ -143,6 +142,7 @@ ln -sf "$BINARY_PATH" "$RUN_BIN"
 if [ -f "$RUN_BIN" ]; then
   echo "Plugin installed successfully"
   create_launcher
+  create_config
 else
   echo "Installation failed: run.bin missing"
   exit 1

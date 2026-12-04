@@ -35,6 +35,7 @@ PLUGIN_DIR="$PROJECT_DIR/.jiotv_go"
 BINARY_PATH="$PLUGIN_DIR/bin/jiotv_go"
 RUN_BIN="$PROJECT_DIR/run.bin"
 LAUNCH_SCRIPT="$PROJECT_DIR/$PORT.sh"
+CONFIG_FILE="$PROJECT_DIR/config.json"
 
 # 🔹 Create launcher script
 create_launcher() {
@@ -48,6 +49,33 @@ EOF
 
   chmod +x "$LAUNCH_SCRIPT"
   echo "Launcher ready: $PORT.sh"
+}
+
+# 🔹 Create config script
+create_config() {
+  mkdir -p "$PROJECT_DIR"
+  rm -f "$CONFIG_FILE"
+
+  cat > "$CONFIG_FILE" <<'EOF'
+{
+    "epg": true,
+    "debug": false,
+    "disable_ts_handler": false,
+    "disable_logout": false,
+    "drm": true,
+    "title": "CTxJioTV",
+    "disable_url_encryption": false,
+    "path_prefix": "",
+    "proxy": "",
+    "log_path": "",
+    "log_to_stdout": false,
+    "custom_channels_file": "",
+    "default_categories": [],
+    "default_languages": []
+}
+EOF
+
+  echo "Config ready: $CONFIG_FILE"
 }
 
 # 🔹 Install or reinstall plugin
@@ -82,6 +110,7 @@ run_update() {
   if [ -f "$RUN_BIN" ]; then
     echo "run.bin updated successfully"
     create_launcher
+    create_config
   else
     echo "Update failed: run.bin not found"
     exit 1

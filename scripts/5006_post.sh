@@ -53,7 +53,6 @@ EOF
 
 # 🔹 Create config script
 create_config() {
-  mkdir -p "$PROJECT_DIR"
   rm -f "$CONFIG_FILE"
 
   cat > "$CONFIG_FILE" <<'EOF'
@@ -110,11 +109,12 @@ run_update() {
   if [ -f "$RUN_BIN" ]; then
     echo "run.bin updated successfully"
     create_launcher
-    create_config
   else
     echo "Update failed: run.bin not found"
     exit 1
   fi
+
+  create_config
 
   echo "Update complete"
   sleep 2

@@ -5,6 +5,6 @@
   "playlist": "http://localhost:8181/playlist.php",
   "server_check_url": "http://localhost:8181",
   "login_url": "http://localhost:8181",
-  "pkg": ["php", "git", "wget"],
+  "pkg": ["php", "wget"],
   "start": "php -S 0.0.0.0:8181 -t ."
 }

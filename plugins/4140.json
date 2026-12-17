@@ -1,5 +1,6 @@
 {
   "title": "IPTV org (global)",
   "port": 4140,
-  "playlist": "https://iptv-org.github.io/iptv/index.m3u"
+  "playlist": "https://iptv-org.github.io/iptv/index.m3u",
+  "version": 2
 }

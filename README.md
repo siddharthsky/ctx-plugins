@@ -24,12 +24,12 @@ This repository contains plugin configurations, helper scripts, and setup files 
 
 ## 📦 Available Plugins
 
-| Plugin Code | Status | Plugin Title | Author | Repository | Notes |
-|:-----------:|:------:|:------------|:-------|:-----------|:------|
-| `4141` | ✅ | **IPTV-ORG** | iptv-org | [iptv-org/iptv](https://github.com/iptv-org/iptv) | Publicly available IPTV channels. |
-| `5006` | ✅ | **JioTVGO Official** | JioTV-Go | [JioTV-Go/jiotv_go](https://github.com/JioTV-Go/jiotv_go) | A valid JioTV recharge is required to watch all channels. |
-| `8183` | ✅ | **Tata Play (DenverIsAlive)** | DenverIsAlive | [DenverIsAlive](https://github.com/DenverIsAlive/denverisalive.github.io) | Requires an active Tata Play subscription. |
-| `8181` | ✅ | **DRM Live** | drmlive | [drmlive/tataplay](https://github.com/drmlive/tataplay) | Requires a valid subscription. |
+| Code | Status | Plugin | Maintainer | Upstream Repository | Requirements / Notes |
+| :---: | :---: | :--- | :--- | :--- | :--- |
+| `4141` | 🟢 **Active** | **IPTV-ORG** | `iptv-org` | [iptv-org/iptv](https://github.com/iptv-org/iptv) | Publicly available IPTV channels. |
+| `5006` | 🟢 **Active** | **JioTVGO Official** | `JioTV-Go` | [JioTV-Go/jiotv_go](https://github.com/JioTV-Go/jiotv_go) | Requires an active JioTV recharge. |
+| `8183` | 🟢 **Active** | **Tata Play** | `DenverIsAlive` | [DenverIsAlive](https://github.com/DenverIsAlive/denverisalive.github.io) | Requires an active Tata Play subscription. |
+| `8181` | 🟢 **Active** | **DRM Live** | `drmlive` | [drmlive/tataplay](https://github.com/drmlive/tataplay) | Requires a valid subscription. |
 
 ---
 
@@ -40,9 +40,9 @@ This repository contains plugin configurations, helper scripts, and setup files 
 
 These plugins are preserved for testing, archival purposes, compatibility checks, or historical reference. They may be outdated, unstable, unsupported, or currently non-functional.
 
-| Plugin Code | Status | Plugin Title | Repository |
-|:-----------:|:------:|:-------------|:-----------|
-| `5010` | Legacy | **JioTVGO v3.16.3** | [JioTV-Go/jiotv_go](https://github.com/JioTV-Go/jiotv_go) |
+| Code | Status | Plugin | Upstream Repository |
+| :---: | :---: | :--- | :--- |
+| `5010` | 🟡 **Legacy** | **JioTVGO v3.16.3** | [JioTV-Go/jiotv_go](https://github.com/JioTV-Go/jiotv_go) |
 
 </details>
 

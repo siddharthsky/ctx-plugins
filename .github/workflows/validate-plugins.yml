@@ -1,0 +1,88 @@
+name: Validate Plugins JSON
+
+on:
+  push:
+    paths:
+      - 'plugins/**'
+
+permissions:
+  contents: write
+
+jobs:
+  validate-json:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate all JSON files in plugins/
+        run: |
+          python3 - <<'EOF'
+          import json, glob, os, datetime
+
+          files = sorted(glob.glob("plugins/**/*.json", recursive=True))
+          errors = []
+
+          for f in files:
+              try:
+                  with open(f, "r", encoding="utf-8") as fp:
+                      json.load(fp)
+              except json.JSONDecodeError as e:
+                  print(f"::error file={f},line={e.lineno},col={e.colno}::Invalid JSON: {e.msg}")
+                  errors.append(f"`{os.path.basename(f)}` (line {e.lineno}: {e.msg})")
+              except Exception as e:
+                  print(f"::error file={f}::Error reading file: {e}")
+                  errors.append(f"`{os.path.basename(f)}` ({e})")
+
+          timestamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+          if errors:
+              status = f"❌ **Plugins JSON Check Failed** ({timestamp}) — Issues in: {', '.join(errors)}"
+              has_error = "true"
+          else:
+              status = f"✅ **All {len(files)} plugins checked** for valid JSON structure (syntax, brackets, commas & escapes) — Last verified: {timestamp}"
+              has_error = "false"
+
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"STATUS_LINE={status}\n")
+              env.write(f"HAS_ERROR={has_error}\n")
+          EOF
+
+      - name: Update README.md status
+        run: |
+          python3 - <<'EOF'
+          import os, re
+
+          readme_path = "README.md"
+          start_tag = "<!-- PLUGIN_STATUS_START -->"
+          end_tag = "<!-- PLUGIN_STATUS_END -->"
+          status_line = os.environ["STATUS_LINE"]
+          block = f"{start_tag}\n{status_line}\n{end_tag}"
+
+          with open(readme_path, "r", encoding="utf-8") as f:
+              content = f.read()
+
+          pattern = re.compile(f"{re.escape(start_tag)}.*?{re.escape(end_tag)}", re.DOTALL)
+          if pattern.search(content):
+              content = pattern.sub(block, content)
+          else:
+              content = content.rstrip() + "\n\n" + block + "\n"
+
+          with open(readme_path, "w", encoding="utf-8") as f:
+              f.write(content)
+          EOF
+
+      - name: Commit updated README.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet || git commit -m "docs: update plugins validation status [skip ci]"
+          git push
+
+      - name: Fail workflow if JSON errors found
+        if: env.HAS_ERROR == 'true'
+        run: |
+          echo "One or more JSON files in plugins/ are invalid. Check the annotations above."
+          exit 1

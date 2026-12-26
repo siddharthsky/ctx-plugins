@@ -1,6 +1,5 @@
 {
   "title": "JioTVGO",
-  "repo": "https://github.com/JioTV-Go/jiotv_go",
   "bin_download": "empty_url",
   "port": 5006,
   "playlist": "http://localhost:5006/playlist.m3u",
@@ -8,7 +7,7 @@
   "login_url": "http://localhost:5006",
   "pkg": [],
   "start": "./run.bin run --port 5006 --public",
-  "post_install_script": "https://raw.githubusercontent.com/siddharthsky/Extrix/refs/heads/main/Misc/5006_post.sh",
+  "post_install_script": "https://raw.githubusercontent.com/siddharthsky/ctx-plugins/refs/heads/main/scripts/5006_post.sh",
   "updatable": true,
   "version": 2,
   "changelog": "- Added local EPG support\n- Updated to the latest binary",

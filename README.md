@@ -12,6 +12,12 @@
   Welcome to the official plugin repository for <strong>CustTermux Engine</strong>.
 </p>
 
+<p align="center">
+  <a href="https://github.com/siddharthsky/ctx-plugins/actions/workflows/validate-plugins.yml">
+    <img src="https://github.com/siddharthsky/ctx-plugins/actions/workflows/validate-plugins.yml/badge.svg" alt="Plugins JSON Check">
+  </a>
+</p>
+
 This repository contains plugin configurations, helper scripts, and setup files required to run IPTV playback servers seamlessly.
 
 ---
@@ -101,5 +107,8 @@ Please review and comply with the original repository licenses before using or r
 
 ## ⭐ Powered by the CustTermux Engine Ecosystem
 
-</div>
+<!-- PLUGIN_STATUS_START -->
+⏳ **Plugins JSON Check:** Waiting for first run...
+<!-- PLUGIN_STATUS_END -->
 
+</div>
